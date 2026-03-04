@@ -65,3 +65,30 @@ class MyCatalog extends StatelessWidget {
   }
 }
 
+// 5. WIDGET TOMBOL TAMBAH (MENGGUNAKAN PROVIDER)
+class AddButton extends StatelessWidget {
+  final String item;
+  const AddButton({required this.item, super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // context.select: hanya rebuild jika status item SPESIFIK ini berubah
+    // Ini sangat bagus untuk optimasi performa [cite: 37, 39]
+    final isInCart = context.select<CartModel, bool>(
+      (cart) => cart.items.contains(item),
+    );
+
+    return TextButton(
+      onPressed: isInCart
+          ? null // Tombol mati jika sudah di keranjang
+          : () {
+              // context.read: memanggil fungsi TANPA rebuild widget ini [cite: 37]
+              // Digunakan di dalam event handler seperti onPressed 
+              context.read<CartModel>().add(item);
+            },
+      child: isInCart 
+          ? const Icon(Icons.check, color: Colors.green) 
+          : const Text('TAMBAH'),
+    );
+  }
+}
