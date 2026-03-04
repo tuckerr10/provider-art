@@ -30,3 +30,38 @@ class MyApp extends StatelessWidget {
     );
   }
 }
+
+// 4. HALAMAN KATALOG
+class MyCatalog extends StatelessWidget {
+  const MyCatalog({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // Data produk sederhana [cite: 24]
+    final products = ['Nasi Goreng', 'Sate Ayam', 'Es Teh', 'Ayam Bakar', 'Kopi'];
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Katalog Makanan'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.shopping_cart),
+            // Berpindah ke rute /cart yang sudah kita siapkan 
+            onPressed: () => Navigator.pushNamed(context, '/cart'),
+          ),
+        ],
+      ),
+      body: ListView.builder(
+        itemCount: products.length,
+        itemBuilder: (context, index) {
+          return ListTile(
+            title: Text(products[index]),
+            // Kita akan membuat widget AddButton di langkah selanjutnya 
+            trailing: AddButton(item: products[index]),
+          );
+        },
+      ),
+    );
+  }
+}
+
